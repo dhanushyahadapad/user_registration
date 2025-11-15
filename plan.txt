@@ -1,0 +1,54 @@
+# Adding and Validating Users in DB via Bruno – Practice Assignment #2
+Product Registration 
+1. Product Schema Summary
+
+name → required string
+
+sku → required, unique, uppercase string
+
+price → required number, must be > 0
+
+stockQuantity → required integer, cannot be negative
+
+category → optional, must be one of:
+electronics, clothing, food, books, furniture, other
+
+timestamps added automatically
+
+pre-save hook → converts SKU to uppercase
+
+2. Basic Flow (How Product Is Saved)
+
+Get product data from user
+
+Validate all fields
+
+SKU auto-converts to uppercase
+
+Save product in DB
+
+Send success response
+
+3. API Endpoint
+POST /products
+
+Validate data
+
+Save product
+
+201 → success
+
+400 → invalid input
+
+4. Bruno Test Cases
+
+✔ Valid Product → Expect 201
+❌ Missing SKU → Expect 400
+❌ Invalid Category → Expect 400
+❌ Negative or Zero Price → Expect 400
+❌ Non-integer stockQuantity → Expect 400
+
+5. Submission
+
+GitHub: https://github.com/<your-username>/product_management
+Video: Google Drive link shared with kalvium.community
